@@ -1,12 +1,475 @@
 @import "tailwindcss";
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
 
-@layer utilities {
-  .bg-grid-white {
-    background-image: linear-gradient(to right, rgba(255, 255, 255, 0.1) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(255, 255, 255, 0.1) 1px, transparent 1px);
-    font-family: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+@theme {
+  --color-cel-blue: #078fd0;
+  --color-cel-deep: #075b9b;
+  --color-cel-cream: #f5e9d2;
+  --color-cel-yellow: #ffd52a;
+  --color-cel-off: #f5f5f0;
+  --color-cel-charcoal: #17191d;
+  --font-display: var(--font-bodoni), "Bodoni Moda", serif;
+  --font-sans: var(--font-manrope), Manrope, sans-serif;
+}
+
+:root {
+  --cel-blue: #078fd0;
+  --cel-deep: #075b9b;
+  --cel-cream: #f5e9d2;
+  --cel-yellow: #ffd52a;
+  --cel-off: #f5f5f0;
+  --cel-charcoal: #17191d;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-manrope), Manrope, sans-serif;
+  background: var(--cel-off);
+  color: var(--cel-charcoal);
+  overflow-x: clip;
+}
+
+h1,
+h2,
+h3,
+.font-display {
+  font-family: var(--font-bodoni), "Bodoni Moda", serif;
+}
+
+::selection {
+  background: var(--cel-yellow);
+  color: var(--cel-charcoal);
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--cel-deep);
+  outline-offset: 2px;
+}
+
+.sky-field {
+  background:
+    radial-gradient(1200px 600px at 80% 10%, rgba(255, 213, 42, 0.28), transparent 55%),
+    radial-gradient(900px 500px at 10% 80%, rgba(7, 91, 155, 0.55), transparent 50%),
+    linear-gradient(180deg, #4db7e8 0%, #078fd0 38%, #075b9b 78%, #043a66 100%);
+}
+
+/* Continuous atmospheric sky pair: Prologue bottom (#043a66) blends seamlessly into Hero top (#043a66) */
+.sky-field-prologue {
+  background:
+    radial-gradient(1100px 560px at 82% 14%, rgba(255, 213, 42, 0.24), transparent 56%),
+    radial-gradient(900px 520px at 12% 72%, rgba(7, 91, 155, 0.52), transparent 55%),
+    linear-gradient(180deg, #4db7e8 0%, #078fd0 34%, #075b9b 74%, #043a66 100%);
+}
+
+.sky-field-hero-cont {
+  background:
+    radial-gradient(640px 460px at 84% 22%, rgba(255, 213, 42, 0.24), rgba(255, 213, 42, 0.06) 42%, transparent 72%),
+    radial-gradient(900px 520px at 14% 78%, rgba(4, 58, 102, 0.72), transparent 58%),
+    radial-gradient(760px 400px at 50% 42%, rgba(7, 143, 208, 0.34), transparent 68%),
+    linear-gradient(180deg, #043a66 0%, #064d84 22%, #075b9b 52%, #064b80 82%, #043a66 100%);
+}
+
+/* Subtle architectural dot-grid over archival paper for Prologue */
+.paper-dots {
+  background-color: var(--cel-off);
+  background-image: radial-gradient(rgba(23, 25, 29, 0.22) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+/* Kinetic Brand Mark counter-rotation primitives (DESIGN.md §8) */
+.cel-mark-cw,
+.cel-mark-ccw,
+.cel-mark-core {
+  transform-origin: 500px 500px;
+}
+
+.cel-mark-orbit .cel-mark-cw {
+  animation: celMarkCW 24s linear infinite;
+}
+
+.cel-mark-orbit .cel-mark-ccw {
+  animation: celMarkCCW 24s linear infinite;
+}
+
+.cel-mark-orbit .cel-mark-core {
+  animation: celMarkCore 6s ease-in-out infinite;
+}
+
+.cel-mark-hover .cel-mark-cw,
+.cel-mark-hover .cel-mark-ccw,
+.cel-mark-hover .cel-mark-core {
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.group:hover .cel-mark-hover .cel-mark-cw,
+.group:focus-visible .cel-mark-hover .cel-mark-cw,
+.cel-mark-hover:hover .cel-mark-cw {
+  transform: rotate(45deg);
+}
+
+.group:hover .cel-mark-hover .cel-mark-ccw,
+.group:focus-visible .cel-mark-hover .cel-mark-ccw,
+.cel-mark-hover:hover .cel-mark-ccw {
+  transform: rotate(-45deg);
+}
+
+.group:hover .cel-mark-hover .cel-mark-core,
+.group:focus-visible .cel-mark-hover .cel-mark-core,
+.cel-mark-hover:hover .cel-mark-core {
+  transform: scale(1.08);
+}
+
+@keyframes celMarkCW {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes celMarkCCW {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+@keyframes celMarkCore {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.07);
+  }
+}
+
+.grain::after {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  opacity: 0.09;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.label-kicker {
+  font-family: var(--font-manrope), Manrope, sans-serif;
+  font-size: 0.75rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+.hairline {
+  height: 1px;
+  background: currentColor;
+  opacity: 0.22;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal.reveal-in {
+  opacity: 1;
+  transform: none;
+}
+
+.float-a {
+  animation: floatA 9s ease-in-out infinite;
+}
+
+.float-b {
+  animation: floatB 12s ease-in-out infinite;
+}
+
+.float-c {
+  animation: floatC 7s ease-in-out infinite;
+}
+
+.drift {
+  animation: drift 28s linear infinite;
+}
+
+@keyframes floatA {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(-6deg);
+  }
+  50% {
+    transform: translate3d(8px, -18px, 0) rotate(8deg);
+  }
+}
+
+@keyframes floatB {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(4deg);
+  }
+  50% {
+    transform: translate3d(-14px, -22px, 0) rotate(-10deg);
+  }
+}
+
+@keyframes floatC {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(6px, -12px, 0) scale(1.05);
+  }
+}
+
+@keyframes drift {
+  from {
+    transform: translateX(-8%);
+  }
+  to {
+    transform: translateX(8%);
+  }
+}
+
+@keyframes cloudSlide {
+  from {
+    transform: translateX(-4%);
+  }
+  to {
+    transform: translateX(4%);
+  }
+}
+
+.cloud-slow {
+  animation: cloudSlide 22s ease-in-out infinite alternate;
+}
+
+.hero-title {
+  font-size: clamp(2.45rem, 11vw, 4.5rem);
+  line-height: 0.88;
+  letter-spacing: -0.035em;
+  font-weight: 600;
+}
+
+@media (min-width: 768px) {
+  .hero-title {
+    font-size: clamp(4.1rem, 8.4vw, 8.25rem);
+  }
+}
+
+.hero-year {
+  font-size: 0.64em;
+  line-height: 0.88;
+  letter-spacing: 0.02em;
+  font-variant-numeric: lining-nums;
+}
+
+.editorial-num {
+  font-family: var(--font-bodoni), "Bodoni Moda", serif;
+  font-size: clamp(5rem, 18vw, 14rem);
+  line-height: 0.75;
+  letter-spacing: -0.06em;
+  opacity: 0.08;
+}
+
+.img-cut {
+  clip-path: polygon(6% 0, 100% 0, 94% 100%, 0 100%);
+}
+
+.img-offset {
+  box-shadow: 18px 18px 0 0 var(--cel-yellow);
+}
+
+.cta-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  background: var(--cel-yellow);
+  color: var(--cel-charcoal);
+  padding: 0.875rem 1.5rem;
+  min-height: 44px;
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  font-weight: 600;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+}
+
+.cta-pill:hover {
+  transform: translateY(-3px);
+  box-shadow: 8px 8px 0 var(--cel-charcoal);
+}
+
+.cta-pill:active {
+  transform: translateY(-1px);
+  box-shadow: 4px 4px 0 var(--cel-charcoal);
+}
+
+.cta-pill:focus-visible {
+  outline: 2px solid var(--cel-charcoal);
+  outline-offset: 3px;
+}
+
+.cta-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  border: 1px solid currentColor;
+  padding: 0.875rem 1.5rem;
+  min-height: 44px;
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  font-weight: 600;
+  transition: background 0.3s ease, color 0.3s ease, transform 0.3s ease;
+}
+
+.cta-ghost:hover {
+  background: var(--cel-cream);
+  color: var(--cel-charcoal);
+  border-color: var(--cel-cream);
+}
+
+.cta-ghost:active {
+  transform: translateY(1px);
+}
+
+.cta-ghost:focus-visible {
+  outline: 2px solid var(--cel-yellow);
+  outline-offset: 3px;
+}
+
+.card-editorial {
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.card-editorial:hover {
+  transform: translateY(-8px);
+}
+
+.card-editorial:hover .card-media img {
+  transform: scale(1.06);
+}
+
+.card-media img {
+  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.loader-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 12rem;
+}
+
+.loader {
+  width: 42px;
+  height: 42px;
+  border: 2px solid var(--cel-cream);
+  border-top-color: var(--cel-yellow);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.cel-logo-spin-cw,
+.cel-logo-spin-ccw,
+.cel-logo-core-pulse {
+  transform-origin: 500px 500px;
+}
+
+.cel-logo-spin-cw {
+  animation: celSpinCW var(--cel-spin-dur, 16s) linear infinite;
+}
+
+.cel-logo-spin-ccw {
+  animation: celSpinCCW var(--cel-spin-dur, 16s) linear infinite;
+}
+
+.cel-logo-core-pulse {
+  animation: celCoreBreath calc(var(--cel-spin-dur, 16s) * 0.5) ease-in-out infinite;
+}
+
+@keyframes celSpinCW {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes celSpinCCW {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+@keyframes celCoreBreath {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.08);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal,
+  .float-a,
+  .float-b,
+  .float-c,
+  .drift,
+  .cloud-slow,
+  .card-editorial,
+  .card-media img,
+  .cta-pill,
+  .cta-ghost,
+  .loader,
+  .cel-logo-spin-cw,
+  .cel-logo-spin-ccw,
+  .cel-logo-core-pulse,
+  .cel-mark-cw,
+  .cel-mark-ccw,
+  .cel-mark-core {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+    opacity: 1 !important;
   }
 }
