@@ -2,6 +2,7 @@ import React from "react";
 import events from "@/util/Data/Event";
 import Link from "next/link";
 import Reveal from "@/util/components/Reveal";
+import { archivedEvents } from "@/util/Data/archive/celestra26";
 
 function Events() {
   return (
@@ -71,6 +72,64 @@ function Events() {
               </Link>
             </Reveal>
           ))}
+        </div>
+        {/* CELESTRA '26 ARCHIVE */}
+        <div className="mt-24 border-t border-cel-charcoal/15 pt-12 md:mt-32 md:pt-16">
+          <div className="mb-10">
+            <p className="label-kicker text-cel-deep">
+              Previous Edition · 2026
+            </p>
+            <h2 className="font-display mt-4 text-4xl leading-none sm:text-5xl md:text-7xl">
+              CELESTRA '26
+            </h2>
+            <p className="mt-5 max-w-md text-sm leading-relaxed text-cel-charcoal/70 sm:text-base">
+              A look back at the events from the previous edition of CELESTRA.
+            </p>
+          </div>
+
+          <div className="grid gap-8 sm:grid-cols-2 md:gap-10 lg:grid-cols-3">
+            {archivedEvents.map((event, index) => (
+              <Reveal
+                key={`${event.title}-${index}`}
+                delay={(index % 3) * 80}
+                className="card-editorial"
+              >
+                <div className="group flex h-full flex-col border border-cel-charcoal/12 bg-cel-off p-5 sm:p-6">
+                  <div className="mb-4 flex items-baseline justify-between border-b border-cel-charcoal/12 pb-2.5">
+                    <p className="font-display text-2xl leading-none text-cel-deep">
+                      {String(index + 1).padStart(2, "0")}
+                    </p>
+                    <span className="label-kicker !text-[10px] text-cel-charcoal/60">
+                      CELESTRA '26
+                    </span>
+                  </div>
+
+                  <div className="border border-cel-charcoal/12 bg-cel-cream/55 p-3 sm:p-3.5">
+                    <div className="mx-auto w-[200px] pr-1.5 pb-1.5 sm:w-full">
+                      <div className="relative aspect-[4/5] w-full overflow-hidden border border-cel-charcoal/15 bg-cel-off shadow-[6px_6px_0_0_var(--cel-yellow)] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] sm:shadow-none sm:group-hover:-translate-x-0.5 sm:group-hover:-translate-y-0.5 sm:group-hover:shadow-[8px_8px_0_0_var(--cel-yellow)]">
+                        <img
+                          src={event.image}
+                          alt={event.title}
+                          width={480}
+                          height={600}
+                          className="h-full w-full object-contain transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.02]"
+                        />
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="mt-5 flex flex-1 flex-col">
+                    <h3 className="font-display text-2xl leading-tight text-cel-charcoal sm:text-3xl">
+                      {event.title}
+                    </h3>
+                    <p className="mt-2.5 text-sm leading-relaxed text-cel-charcoal/80 sm:text-base">
+                      {event.description}
+                    </p>
+                  </div>
+                </div>
+              </Reveal>
+            ))}
+          </div>
         </div>
       </div>
     </div>
